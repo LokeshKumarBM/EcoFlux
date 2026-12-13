@@ -1,0 +1,5 @@
+com\example\microgrid\SensorData.class
+com\example\microgrid\MicrogridApplication.class
+com\example\microgrid\MicrogridController$DemoControl.class
+com\example\microgrid\MicrogridController.class
+com\example\microgrid\EnergyService.class

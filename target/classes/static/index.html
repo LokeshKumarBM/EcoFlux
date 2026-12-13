@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecoflux | Your energy, in view</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" async onload="refresh()"></script>
+</head>
+<body>
+<div class="layout">
+  <header>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div><h1>Ecoflux<span>.</span></h1><p>Energy monitoring, made clearer.</p></div></div>
+    <div class="header-right"><span class="badge" id="mode">CONNECTING</span><small id="updated">Getting things ready</small></div>
+  </header>
+  <main>
+    <div class="section-heading"><div><p class="eyebrow">YOUR ENERGY OVERVIEW</p><h2>Good energy starts here.</h2><p class="intro">A closer look at the power moving through your microgrid.</p></div><span class="refresh-note"><span class="pulse"></span> Refreshes every 2 seconds</span></div>
+    <div class="cards">
+      <article class="card solar"><div class="card-top"><span class="icon" aria-hidden="true">☀</span><span class="tag">SOLAR</span></div><h3>From the sun</h3><strong id="solarPower">—</strong><p><span id="solarVoltage">—</span> V <span class="dot">·</span> <span id="solarCurrent">—</span> A</p></article>
+      <article class="card diesel"><div class="card-top"><span class="icon" aria-hidden="true">◉</span><span class="tag">GENERATOR</span></div><h3>Diesel output</h3><strong id="dieselPower">—</strong><p>Generator <span id="dieselStatus">—</span></p></article>
+      <article class="card battery"><div class="card-top"><span class="icon" aria-hidden="true">▰</span><span class="tag">BATTERY</span></div><h3>Battery charge</h3><strong id="batterySoc">—</strong><div class="progress"><div id="batteryBar"></div></div><p><span id="batteryVoltage">—</span> V <span class="dot">·</span> <span id="batteryStatus">—</span></p></article>
+      <article class="card balance"><div class="card-top"><span class="icon" aria-hidden="true">↗</span><span class="tag">POWER BALANCE</span></div><h3>Available power</h3><strong id="availablePower">—</strong><p>Demand <span id="loadDemand">—</span> W</p></article>
+    </div>
+    <div class="grid"><section class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">THE BIG PICTURE</p><h2>Power over time</h2><p class="panel-description">See how supply and demand move together.</p></div><span class="chart-label" id="chartLabel">Sample values · W</span></div><div class="chart-wrap"><canvas id="powerChart" aria-label="Power history chart" role="img"></canvas><p id="chartError" class="chart-error" hidden>The chart couldn’t load. Check your internet connection and refresh.</p></div></section>
+      <section class="panel loads-panel"><p class="eyebrow">MAKING THE MOST OF POWER</p><h2>Load priorities</h2><p class="panel-description">Use the switches to request a load on or off. Actual relay states are not reported.</p><div id="loads" class="load-list"></div><p id="loadMessage" class="panel-description" role="status">Requests are not confirmed until relay feedback is available.</p><div class="served">Recommended total <strong id="servedPower">—</strong></div></section></div>
+    <section class="panel alerts-panel"><div><p class="eyebrow">KEEPING YOU INFORMED</p><h2>Updates &amp; alerts</h2><p class="panel-description">A heads-up when something needs attention.</p></div><div id="alerts" class="alerts" aria-live="polite"><p class="alert">Waiting for sensor readings.</p></div></section>
+  </main><footer><strong>Ecoflux<span>.</span></strong><span>A little more clarity for your energy.</span></footer>
+</div></body></html>
