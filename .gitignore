@@ -1,0 +1,8 @@
+INTERVIEW_GUIDE.md
+target/
+.maven-repository/
+.idea/
+.vscode/
+*.class
+*.log
+.env

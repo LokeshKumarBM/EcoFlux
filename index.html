@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microgrid Energy Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="layout">
+  <header><div><p class="eyebrow">ENERGY MANAGEMENT / LIVE DASHBOARD</p><h1>Microgrid Monitor</h1><p>Intelligent Microgrid Energy Monitoring and Control System</p></div><div class="header-right"><span class="badge" id="mode">CONNECTING</span><small id="updated">Waiting for data</small></div></header>
+  <main>
+    <div class="section-heading"><div><p class="eyebrow">SYSTEM OVERVIEW</p><h2>Energy at a glance</h2></div><span class="muted">Updates every 2 seconds</span></div>
+    <div class="cards">
+      <article class="card"><div class="card-top"><span>☀</span><span class="tag">SOLAR</span></div><h3>Solar generation</h3><strong id="solarPower">—</strong><p><span id="solarVoltage">—</span> V &nbsp;·&nbsp; <span id="solarCurrent">—</span> A</p></article>
+      <article class="card"><div class="card-top"><span>◉</span><span class="tag">GENERATOR</span></div><h3>Diesel output</h3><strong id="dieselPower">—</strong><p>Status: <span id="dieselStatus">—</span></p></article>
+      <article class="card"><div class="card-top"><span>▰</span><span class="tag">STORAGE</span></div><h3>Battery charge</h3><strong id="batterySoc">—</strong><div class="progress"><div id="batteryBar"></div></div><p><span id="batteryVoltage">—</span> V &nbsp;·&nbsp; <span id="batteryStatus">—</span></p></article>
+      <article class="card"><div class="card-top"><span>↗</span><span class="tag">BALANCE</span></div><h3>Available / demand</h3><strong id="availablePower">—</strong><p>Requested demand: <span id="loadDemand">—</span> W</p></article>
+    </div>
+    <div class="grid"><section class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">POWER TRENDS</p><h2>Live power flow</h2></div><span class="muted">Recent readings · W</span></div><div class="chart-wrap"><canvas id="powerChart" aria-label="Power history chart" role="img"></canvas><p id="chartError" class="muted" hidden>Chart unavailable. Check your internet connection for Chart.js.</p></div></section>
+      <section class="panel"><p class="eyebrow">PRIORITY CONTROL</p><h2>Recommended load distribution</h2><p class="muted">Calculated from available power; actual load states are not reported.</p><div id="loads" class="load-list"></div><div class="served">Recommended served power <strong id="servedPower">—</strong></div></section></div>
+    <div class="grid bottom"><section class="panel"><p class="eyebrow">SYSTEM NOTIFICATIONS</p><h2>Alerts &amp; activity</h2><div id="alerts" class="alerts" aria-live="polite"><p class="alert">Waiting for sensor readings.</p></div></section></div>
+  </main><footer>MICROGRID MONITOR</footer>
+</div></body></html>
